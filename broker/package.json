@@ -1,0 +1,12 @@
+{
+    "type": "module",
+    "dependencies": {
+        "aedes": "^0.51.3",
+        "http": "^0.0.1-security",
+        "net": "^1.0.2",
+        "ws": "^8.18.3"
+    },
+    "scripts": {
+        "start": "node ./index.js"
+    }
+}
