@@ -83,21 +83,21 @@ SELECT
     (
         SELECT d.dados_valor
         FROM dados d
-        WHERE d.use_id = use.use_id AND d.dados_tipo = "temperatura"
+        WHERE d.use_id = use.use_id AND d.dados_tipo = 'temperatura'
         ORDER BY d.dados_id DESC
         LIMIT 1
     ) AS temp_valor,
     (
         SELECT d.dados_valor
         FROM dados d
-        WHERE d.use_id = use.use_id AND d.dados_tipo = "oxigenacao"
+        WHERE d.use_id = use.use_id AND d.dados_tipo = 'oxigenacao'
         ORDER BY d.dados_id DESC
         LIMIT 1
     ) AS oxig_valor,
     (
         SELECT d.dados_valor
         FROM dados d
-        WHERE d.use_id = use.use_id AND d.dados_tipo = "bpm"
+        WHERE d.use_id = use.use_id AND d.dados_tipo = 'bpm'
         ORDER BY d.dados_id DESC
         LIMIT 1
     ) AS bpm_valor

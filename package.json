@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "aedes": "^0.51.3",
+    "better-sqlite3": "^12.4.1",
     "http": "^0.0.1-security",
     "net": "^1.0.2",
     "path": "^0.12.7",

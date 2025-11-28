@@ -33,7 +33,7 @@ const Broker = Aedes();
 /*
     --- MAIN ---
 */
-const Main = async ()=>{
+const Main = ()=>{
 
 
     /*
@@ -51,7 +51,7 @@ const Main = async ()=>{
     const ServerWS = new WebSocketServer({ server: ServerHttp});
 
     //Banco de dados
-    const db = await initDB();;
+    const db = initDB();;
 
     //Insert dos dados no banco
     const SqlInsertDados = "INSERT INTO dados( use_id, dados_tipo, dados_valor, dados_generate) VALUES ( ?, ?, ?, ? );";
@@ -72,7 +72,7 @@ const Main = async ()=>{
     });
 
     //Evento de Publish - Mensagem Enviada
-    Broker.on("publish", async (packet, client)=>{
+    Broker.on("publish", (packet, client)=>{
 
         //Separa o tópico
         const [ esp_mac, tipo ] = packet.topic.split("/");
@@ -100,7 +100,8 @@ const Main = async ()=>{
 
             try {
                 //Registra os dados no banco
-                await db.run( SqlInsertDados, data)
+                const stmt = db.prepare(SqlInsertDados);
+                stmt.run(data)
             } catch (error) {
                 console.log(error);
             }

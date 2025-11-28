@@ -6,7 +6,7 @@ import { AllDataUser, LastDataUsers } from "../controllers/dadosControllers.js";
 const dadosRouter = express.Router();
 
 // Associa funções às rotas
-dadosRouter.get("/allDataUser/:use_id", AllDataUser);
+dadosRouter.get("/allDataUser/:usu_id", AllDataUser);
 dadosRouter.get("/lastDataUsers", LastDataUsers);
 
 // Exporta

@@ -1,16 +1,17 @@
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
+import Database from "better-sqlite3";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// Pega o diretório atual do arquivo (db.js)
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export async function initDB() {
-  const db = await open({
-    filename: path.join(__dirname, "./meubanco.db"),
-    driver: sqlite3.Database
+export function initDB() {
+  const dbPath = path.join(__dirname, "meubanco.db");
+  
+  // abre o banco
+  const db = new Database(dbPath, {
+    verbose: console.log, // loga as queries (opcional)
   });
+
   return db;
 }
